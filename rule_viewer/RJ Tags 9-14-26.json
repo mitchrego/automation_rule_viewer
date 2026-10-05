@@ -1,0 +1,521 @@
+{
+    "items": [
+        {
+            "labelId": "71128f4a-115f-470c-917a-f0d618115101",
+            "labelName": "Time Entry Enablement",
+            "ruleIds": {
+                "items": [
+                    "08841029-1fb2-45c0-a7aa-6b9d9428eae1",
+                    "16c5e062-377d-4bea-85b6-46b62fe39541",
+                    "33b82c26-ea24-4506-a5eb-9f8611c025cb",
+                    "4d02cbf7-a271-40c3-8fc8-ad67f91431a1",
+                    "73048989-f558-4c44-a7dd-a5ff0b181d96",
+                    "9c55b79d-a62c-4543-8cd2-c4496b827cdd",
+                    "a41fe901-fa7c-4e3c-b8a9-41c1b616b8e8",
+                    "ed855adb-ab46-4659-8777-3aa688301430"
+                ]
+            }
+        },
+        {
+            "labelId": "290e7fa2-6832-4529-b773-71ac6ce71732",
+            "labelName": "Timesheets",
+            "ruleIds": {
+                "items": [
+                    "115df740-a5a9-4f73-9c0f-e71fa621023c",
+                    "19060f09-5e25-40d5-ac63-383d3307706a",
+                    "20b45aaf-750b-4412-bc61-f054caef0791",
+                    "2928b440-208e-4482-a09b-d4d741df827f",
+                    "36cc240b-2c7c-4a5d-b212-2ec5f10651ad",
+                    "37789899-10be-440e-93c3-fd9eb15cac34",
+                    "43901f60-d32f-414d-b3a4-a724ffdad38f",
+                    "478c1c9d-6482-468c-8ba1-a40186908ffd",
+                    "4b660f4a-514c-4c4e-8d2f-7dc331d08cde",
+                    "56fae7f1-5895-4497-af94-25285b74b51e",
+                    "67800496-c751-41b5-9744-14e6ef298900",
+                    "92898008-7fef-4f7e-8a74-72a3f1838190",
+                    "9589a169-2d72-4249-b961-aa996b46b0f1",
+                    "977a7b73-9b6c-4389-aa70-e7e70841f294",
+                    "b73a7085-d50c-4013-b179-bb801e9e11e5",
+                    "c739480a-2e3e-4dbe-9940-23d5b07ffa0a",
+                    "cdc4f4fd-8c80-447a-8572-1a01d57ea416",
+                    "d3113d03-f437-4d96-bfa4-4c40306bdcff",
+                    "d3af5683-2df6-49cb-bdcd-ad182fe2f0fc",
+                    "e53f2cdf-e0a6-4ade-856d-a5928c823b5f",
+                    "e5dc5c3c-b8e5-45f6-bd97-0c8769460172",
+                    "ee405cfc-aa71-43d6-aea0-9c6e25276818",
+                    "f1d6ea00-c5f5-4bc1-9c4f-88ec284b8169",
+                    "f4514e74-7fa1-4b19-9f2f-5c6f9c69d7dd",
+                    "fa222090-05ad-4c13-b18a-ce016ecfa9e2"
+                ]
+            }
+        },
+        {
+            "labelId": "7bdb64d7-9f75-41b3-9257-651f3c436e3d",
+            "labelName": "Import",
+            "ruleIds": {
+                "items": [
+                    "0a15700e-3907-4236-bb46-f40cc7a1c9ba",
+                    "50d5fb89-5bb0-4a80-8378-6437feaed4e1"
+                ]
+            }
+        },
+        {
+            "labelId": "021b8a1e-7a7c-418e-b59a-ec66e171d9b1",
+            "labelName": "Timesheet Cost Calc",
+            "ruleIds": {
+                "items": [
+                    "1f4f2716-75f5-4878-a5fb-8c9db53455b5",
+                    "7309e1bf-b043-4d46-aa55-002e9d235aaf"
+                ]
+            }
+        },
+        {
+            "labelId": "89203d11-b567-4d44-978f-2d3b362414ef",
+            "labelName": "Work Allocation Cost",
+            "ruleIds": {
+                "items": [
+                    "004a5423-b3d3-4e50-b361-b3f9ae863a17",
+                    "15997f10-8da2-482a-8c69-66a99f2d7018",
+                    "24d57221-537d-4af8-b8dc-4aa5315b6264",
+                    "28456398-7e6a-442c-ba0e-4c97ea193967",
+                    "2dc7d7e0-c2fd-4849-8b94-bc2c269e0536",
+                    "36ab18ec-e361-45d2-b45a-8435a57f3b57",
+                    "3cb143ce-1eef-416d-b300-a83b850d9f42",
+                    "691484b2-98bc-4028-852a-bb9fd76dde7f",
+                    "8fcdd98e-cea7-4968-bfad-462c7fe67121",
+                    "92f84357-4573-48e1-b437-7c28a3684553",
+                    "95c4f1ee-f05c-4b55-8e18-59d975e54e20",
+                    "afdd6e1a-5ec9-4b4c-b9c7-ba5fa4e68bad",
+                    "d1eb4deb-d3e7-46da-9d5b-fd69190669bd",
+                    "dba24c03-e641-4b65-bc73-f69a047332d7",
+                    "edf28306-a875-4e91-abee-d1d93eae833a"
+                ]
+            }
+        },
+        {
+            "labelId": "0b68444d-0cd3-40af-808c-ca2c256b4974",
+            "labelName": "Working Days",
+            "ruleIds": {
+                "items": [
+                    "247734ed-cf38-4c3f-94bf-7feba5400bd2",
+                    "4432ea07-b625-4bbf-b273-08572b19a329",
+                    "5c3cb490-9784-44fc-bcee-bd8a822abcc1",
+                    "5e3d18df-9bdc-4caa-8f41-e53d7f518334",
+                    "5e5b43b8-c0e8-484d-abbf-e01ce73f1459",
+                    "af202c7b-b744-4ca4-b9b0-07c334841c66",
+                    "b992b23c-fea9-4307-8bbb-10902faeb604",
+                    "ced2c46c-2520-4001-913d-5e62eeafc925"
+                ]
+            }
+        },
+        {
+            "labelId": "36268807-84e6-4890-bc13-8c8a4e3be44d",
+            "labelName": "Proposed Budget based on Work Allocations",
+            "ruleIds": {
+                "items": [
+                    "3789718e-8751-4f6d-a6dd-457f6ad6ffa2",
+                    "89be856f-6b83-4826-9941-192b3ca98632",
+                    "8a473874-b9c6-4e05-ad21-5be013e73ea0",
+                    "a5ab050a-a09b-4645-9f60-5ea903b48f28",
+                    "fdb7d206-f0a9-4f82-9d81-f6c2f5e146d4"
+                ]
+            }
+        },
+        {
+            "labelId": "303f1bd1-e374-4277-9c49-b46b87a4c13e",
+            "labelName": "Blended Rate",
+            "ruleIds": {
+                "items": [
+                    "0f149116-d276-490f-b530-920f1023d4ae",
+                    "aac16f70-fc54-4678-8240-069ec68b82fa",
+                    "e30b77a1-9eec-4a4e-8dab-5f0c0d716d5d"
+                ]
+            }
+        },
+        {
+            "labelId": "24201f5a-07c4-4e6b-824d-1492519da9e6",
+            "labelName": "Rego",
+            "ruleIds": {
+                "items": [
+                    "03596e7e-4b7f-4040-9c08-25f9cc230cf0",
+                    "045d5f72-ae6b-4588-a9ea-cabaf950254d",
+                    "07d98469-2c01-4247-b4ba-516a5e402ca6",
+                    "08841029-1fb2-45c0-a7aa-6b9d9428eae1",
+                    "09298d81-ac5e-40ad-a0ea-b2a9cd57ba17",
+                    "0a15700e-3907-4236-bb46-f40cc7a1c9ba",
+                    "0dc19856-815c-42cd-81a9-07a600a8ba58",
+                    "115df740-a5a9-4f73-9c0f-e71fa621023c",
+                    "16c5e062-377d-4bea-85b6-46b62fe39541",
+                    "19060f09-5e25-40d5-ac63-383d3307706a",
+                    "20b45aaf-750b-4412-bc61-f054caef0791",
+                    "24d57221-537d-4af8-b8dc-4aa5315b6264",
+                    "282c1ec8-1450-46ff-80e7-fb4342b6631b",
+                    "29a3bd56-ed96-4bc1-8506-9aff5dabc846",
+                    "2f5bb483-767b-4f6c-96cc-7e6c0f28630c",
+                    "309f7d84-5a4a-45cc-9efe-4a4d60689557",
+                    "34cb1fd1-5c18-46e1-9af0-539438edbb70",
+                    "36ab18ec-e361-45d2-b45a-8435a57f3b57",
+                    "36cc240b-2c7c-4a5d-b212-2ec5f10651ad",
+                    "3cb143ce-1eef-416d-b300-a83b850d9f42",
+                    "4094150c-d6ce-4717-87c8-ca4b6031b496",
+                    "40cd3f86-587b-4c6e-b317-9e0f1448ee5a",
+                    "41fc3bde-0685-4b70-878c-e0539aa74c95",
+                    "4879f80c-a130-4583-9332-ba2d2916f150",
+                    "4b660f4a-514c-4c4e-8d2f-7dc331d08cde",
+                    "4d02cbf7-a271-40c3-8fc8-ad67f91431a1",
+                    "508f83d3-3d7a-4f66-953b-f955fdf8f3b9",
+                    "50d5fb89-5bb0-4a80-8378-6437feaed4e1",
+                    "564aaa4a-733a-4025-b254-44a7488bb967",
+                    "56fae7f1-5895-4497-af94-25285b74b51e",
+                    "58e64bd6-33f0-4b0f-a1e5-bd4ab54d534f",
+                    "77f82b6b-ee71-4e5d-b6e9-09166d4664f3",
+                    "8d102423-2135-4eca-b6fe-8ec5d03b57cb",
+                    "908cdfa2-0d7d-4381-bccb-877ebb2c77e1",
+                    "92898008-7fef-4f7e-8a74-72a3f1838190",
+                    "92f08db3-e593-49f3-a16a-e260b2a2a843",
+                    "92f84357-4573-48e1-b437-7c28a3684553",
+                    "9589a169-2d72-4249-b961-aa996b46b0f1",
+                    "95b34030-5d1c-471d-9080-3e927f6ca32f",
+                    "95bf07c8-30ad-4649-b7f7-dc64d7d7db31",
+                    "95c4f1ee-f05c-4b55-8e18-59d975e54e20",
+                    "977a7b73-9b6c-4389-aa70-e7e70841f294",
+                    "9be29f12-b24a-49f5-afdb-cce6c3a71577",
+                    "9c55b79d-a62c-4543-8cd2-c4496b827cdd",
+                    "a41fe901-fa7c-4e3c-b8a9-41c1b616b8e8",
+                    "a46ff29c-25f2-427d-8e2e-12d6fad74c78",
+                    "afdd6e1a-5ec9-4b4c-b9c7-ba5fa4e68bad",
+                    "b73a7085-d50c-4013-b179-bb801e9e11e5",
+                    "ba255160-ca84-4074-9d34-3f1db54a4186",
+                    "bbdedec3-720f-4051-9249-2d2bf73cfeb4",
+                    "bd241517-620e-461b-af9b-fc827d21e8a3",
+                    "c3675f40-ad86-4d7b-8d10-381932e96f25",
+                    "c739480a-2e3e-4dbe-9940-23d5b07ffa0a",
+                    "ce734d30-84c5-4400-860a-65dfb6ed9071",
+                    "d1eb4deb-d3e7-46da-9d5b-fd69190669bd",
+                    "d3113d03-f437-4d96-bfa4-4c40306bdcff",
+                    "d55f8f64-96e0-4859-8519-74d0c80aa7c5",
+                    "dba24c03-e641-4b65-bc73-f69a047332d7",
+                    "dbdeb8ad-7fe7-4fa5-a29a-ddcebaa05258",
+                    "dfeb7ca4-3728-4c45-94a1-e5e16104c4ba",
+                    "e53f2cdf-e0a6-4ade-856d-a5928c823b5f",
+                    "e559e1da-2689-47a6-a911-6ff6feade91d",
+                    "ee405cfc-aa71-43d6-aea0-9c6e25276818",
+                    "fa222090-05ad-4c13-b18a-ce016ecfa9e2"
+                ]
+            }
+        },
+        {
+            "labelId": "f42686e9-a9c7-42ca-87e6-2511c552b757",
+            "labelName": "Traditional Project Enablement",
+            "ruleIds": {
+                "items": [
+                    "f4fc0703-845a-4cf8-80f7-188e6a0d3810"
+                ]
+            }
+        },
+        {
+            "labelId": "80cf524a-bb8a-461f-b782-02f30ac9c84f",
+            "labelName": "Project Task Editable Fields",
+            "ruleIds": {
+                "items": [
+                    "9ae917c1-167a-4f43-9175-97ae64c7e80b",
+                    "9b2fcf57-43ac-4f02-ad26-e47f251d8cd1",
+                    "d3ea235e-4b45-4b34-ae99-ab56c9d7ed17",
+                    "d807b2f3-8dd6-4350-bd43-c22d632036c7",
+                    "db23ddfd-d082-47bd-bcb2-8673d1590d9e",
+                    "e4c7429c-75e6-4800-b8c6-e281bf2c31ec"
+                ]
+            }
+        },
+        {
+            "labelId": "7bf04a4c-5f21-4d49-9d44-12cdf2fb64a8",
+            "labelName": "Project Task Hierarchy",
+            "ruleIds": {
+                "items": [
+                    "0c640bad-f4eb-4e14-92e0-f237b61637da",
+                    "1464f5e2-6634-4f22-867d-14e729f1472f",
+                    "4f3e27d4-da01-4b9b-ba33-bfb6f7bc4a67",
+                    "9c897b53-2939-4c6d-a283-de597712d604"
+                ]
+            }
+        },
+        {
+            "labelId": "5ab04d4b-94d3-45b0-af20-7c11a520cc6b",
+            "labelName": "Agile Release Trains (ARTs)",
+            "ruleIds": {
+                "items": [
+                    "4996345f-a2f5-496e-9687-04d7e1f6cc95",
+                    "f3a1f72a-5d8a-4911-aae2-59e2ad6e1972"
+                ]
+            }
+        },
+        {
+            "labelId": "dea71650-9ea4-4a58-9aa7-679621d9a3c8",
+            "labelName": "Years, Quarters, Months, Weeks and Days",
+            "ruleIds": {
+                "items": [
+                    "3b516215-9a76-4416-8461-4ee4ee340a45",
+                    "49452bdf-64ed-41e2-8d0b-9fcf2e2ecc90",
+                    "5e4d572c-f6b1-4b95-b4db-004da444b58b",
+                    "709d5a74-e795-4072-8134-45308dd427a8",
+                    "d68ef90d-aa98-4958-8e13-0875f4d69246"
+                ]
+            }
+        },
+        {
+            "labelId": "cc2d3c0e-5e06-46eb-84fe-26fdea643457",
+            "labelName": "Cost Enablement",
+            "ruleIds": {
+                "items": [
+                    "2b0e893c-ff6c-479e-afd6-f9a1b2d67d9c",
+                    "befb5dfe-e27c-4cef-b991-9f105ac6e9b2",
+                    "d8bf4420-410b-4712-b886-331e691d0f28"
+                ]
+            }
+        },
+        {
+            "labelId": "6858e3fe-e92f-4292-9a07-2686cd3d3133",
+            "labelName": "Budgeting: Automation Rules",
+            "ruleIds": {
+                "items": [
+                    "04463e55-f179-4d3a-8ecc-db4ddb1bf62b",
+                    "14f3899e-cd96-4d32-92ef-8c14d723a356",
+                    "1c913552-9bea-4150-bb9d-a34149e6fc49",
+                    "4879f80c-a130-4583-9332-ba2d2916f150",
+                    "4e2b8dd7-03ad-4d86-8cbf-06707519dc37",
+                    "54543b5d-993a-492e-a884-57725e96000c",
+                    "5f7c218f-89ce-4e5c-94ce-c0f081399e09",
+                    "5fa47467-49af-464f-aaa7-40dd6a14753b",
+                    "7809c812-5b21-42e8-be2c-e64fcb4716a7",
+                    "7a5fff61-dd0a-4f3d-908b-ffd99ac84b9f",
+                    "88da4562-57e5-49e4-9170-5f9e2b386918",
+                    "9179aeaa-ef2d-4e91-8216-c38817ecfe0d",
+                    "933b6f90-2cd4-44e7-aef6-47ecc4f68cd5",
+                    "b5b5ca4f-7d2d-45f1-b1a5-f0306c65bdba",
+                    "d05d7f2a-e86a-4322-bf17-354d0aea58f2",
+                    "df522d66-9edd-4c9a-8edc-508ca434507f",
+                    "e99717ab-f3d2-4ad8-9926-3113120ee8e8"
+                ]
+            }
+        },
+        {
+            "labelId": "46df7332-e230-4fdb-9f1c-a6fd7227683d",
+            "labelName": "User Capacity Management",
+            "ruleIds": {
+                "items": [
+                    "7b1610a1-8a7f-45ee-90e8-0d27b774c95c"
+                ]
+            }
+        },
+        {
+            "labelId": "25f2b068-fda8-4337-bcd3-427a478cb344",
+            "labelName": "TradProj Customization",
+            "ruleIds": {
+                "items": [
+                    "03596e7e-4b7f-4040-9c08-25f9cc230cf0",
+                    "045d5f72-ae6b-4588-a9ea-cabaf950254d",
+                    "0dc19856-815c-42cd-81a9-07a600a8ba58",
+                    "3506e715-58f8-446e-a5e0-67df3dd95338",
+                    "4094150c-d6ce-4717-87c8-ca4b6031b496",
+                    "40cd3f86-587b-4c6e-b317-9e0f1448ee5a",
+                    "95b34030-5d1c-471d-9080-3e927f6ca32f",
+                    "b4eb99d4-6828-43f8-967b-5bec27472946",
+                    "ba255160-ca84-4074-9d34-3f1db54a4186",
+                    "d55f8f64-96e0-4859-8519-74d0c80aa7c5",
+                    "dbdeb8ad-7fe7-4fa5-a29a-ddcebaa05258",
+                    "dfeb7ca4-3728-4c45-94a1-e5e16104c4ba",
+                    "eef48b17-5999-494e-98bd-f73575d251e4"
+                ]
+            }
+        },
+        {
+            "labelId": "3155ff41-cf3a-4110-a332-344bb8d77ca5",
+            "labelName": "Job Family Structure and User Expertise (Skills)",
+            "ruleIds": {
+                "items": [
+                    "c815b534-cb37-4b54-a9d0-839f6b9f38a8"
+                ]
+            }
+        },
+        {
+            "labelId": "f76a5a0d-42b0-4557-b6ee-95a5789ea0ec",
+            "labelName": "Vacation Tracking",
+            "ruleIds": {
+                "items": [
+                    "33e721ef-2524-4087-ba5e-7f73c2f2b8f7",
+                    "413819cf-b51e-4fc2-b106-b8b3527fadc1",
+                    "89e3c623-e4d7-49cc-8de7-79ffa53045c8",
+                    "9112a08e-efb6-492b-a0f4-208a4eb4a70f",
+                    "ef95c9a4-925d-4743-bbad-6d5d29299843"
+                ]
+            }
+        },
+        {
+            "labelId": "0c324547-4869-47e3-9f81-7e0234fafc30",
+            "labelName": "Vacation Consideration in Capacity Management",
+            "ruleIds": {
+                "items": [
+                    "232da69f-479f-4bf8-91d2-30c250b9aa7d",
+                    "4031176a-c35d-46b7-ad23-c86ef5dff50f",
+                    "5096b2ea-e585-4431-b4a1-c8af527ff102",
+                    "56324c9a-58e3-4581-9f3c-94f5b5551413",
+                    "829e83c4-56b6-4df9-9173-713709853ad2",
+                    "9c775cff-3db4-4c20-a6ab-5ddc99662682",
+                    "a5f68647-95f6-4db3-9aab-facea2d1c21a",
+                    "c2142128-810c-4128-8434-334506a6889b",
+                    "c38cd57a-ed37-42e4-a0a1-76aa6ac858a7"
+                ]
+            }
+        },
+        {
+            "labelId": "84345f21-6412-4131-a9a6-7abbe1d52e2d",
+            "labelName": "Custom Rules v1",
+            "ruleIds": {
+                "items": [
+                    "085ea172-5dc7-4edf-905f-d8ac697de47e",
+                    "1d62a68e-5534-4a56-9fc2-d8f583cec065",
+                    "3f86f5ff-99ed-4e1e-846c-21f5caed527e",
+                    "9884dbab-2f89-49f6-9644-4dd882f0b6fa"
+                ]
+            }
+        },
+        {
+            "labelId": "243da719-0284-4add-bd13-b9be6c51f022",
+            "labelName": "Product Enablement",
+            "ruleIds": {
+                "items": [
+                    "37f22945-2830-4776-ad09-32544a9b9e59",
+                    "3c165a51-5462-4242-a96b-1dec96b0ff97",
+                    "42aa3586-b1e3-4fc7-b991-490314697da4"
+                ]
+            }
+        },
+        {
+            "labelId": "d003eb2b-5322-4bbe-82f4-0cc35137df80",
+            "labelName": "Demand and Capacity Management",
+            "ruleIds": {
+                "items": [
+                    "0d4e3936-2181-4fde-9e7b-143b9c7f8cbe",
+                    "0e0db1b9-d59d-4ef9-b232-75d141542a76",
+                    "1d0f71d6-712f-44de-84cd-4f004d9d03fa",
+                    "282c1ec8-1450-46ff-80e7-fb4342b6631b",
+                    "2bdc7341-212a-499d-9a79-d170b530908a",
+                    "2f5bb483-767b-4f6c-96cc-7e6c0f28630c",
+                    "383dfb50-c52f-4a82-b897-dc78afc24e51",
+                    "3ee39ceb-a264-43d7-9302-915f6ef1ab29",
+                    "4e6a88ac-df2d-4de3-9c79-97a0cf052195",
+                    "568295b7-c075-4d8d-9a2f-ff99b73e3708",
+                    "6a7bc999-8508-47ff-95e3-3a75a0bcc047",
+                    "6b173d73-1275-4838-914a-88f24cad0749",
+                    "70baaacf-0aa4-4f3c-a89e-fd9b1b307c10",
+                    "73cdfe53-c20c-4e0e-9bc9-0c8625b29e43",
+                    "829e83c4-56b6-4df9-9173-713709853ad2",
+                    "8a9f2c6e-84fa-48c7-b432-a6f289c73cf5",
+                    "8be22217-b5b8-46de-9d1b-6a4ba2540849",
+                    "8d050c9f-9c18-4038-994e-8eaa99a5aa69",
+                    "8dd1e0b5-fd57-44c6-b0c9-dc572db9c968",
+                    "93c702e4-8fc7-4266-9fd3-c5193f45e917",
+                    "a5627ef6-6504-475e-8750-ec0cc777cdeb",
+                    "a86ce9b0-a9b1-40b8-99d1-ef025709c998",
+                    "ac52602a-2704-46e5-85e8-f19ba6a03fc7",
+                    "ae1dc0e0-8b75-4e74-b0bb-4441ec658267",
+                    "af202c7b-b744-4ca4-b9b0-07c334841c66",
+                    "b28a784f-246e-4137-9e4d-a1894a96380e",
+                    "b4278423-3269-4878-b3bc-c399d8c6c7de",
+                    "b47b9943-dbca-4ded-9534-8f1a1563694f",
+                    "b8ddf80a-22d0-4748-a4df-1c64dcf172a9",
+                    "b992b23c-fea9-4307-8bbb-10902faeb604",
+                    "d28461d4-4797-4fc7-98aa-cc248a20bbd8",
+                    "e559e1da-2689-47a6-a911-6ff6feade91d",
+                    "e6ea9b3f-ef95-4dca-bb0f-2c3ec5c9dbc7",
+                    "f1554edc-bf10-4772-957c-3c20214a575e"
+                ]
+            }
+        },
+        {
+            "labelId": "0adc9d64-5a50-4d9f-904d-db6c966bdda9",
+            "labelName": "Work Allocation",
+            "ruleIds": {
+                "items": [
+                    "0e0db1b9-d59d-4ef9-b232-75d141542a76",
+                    "2bdc7341-212a-499d-9a79-d170b530908a",
+                    "309f7d84-5a4a-45cc-9efe-4a4d60689557",
+                    "383dfb50-c52f-4a82-b897-dc78afc24e51",
+                    "58e64bd6-33f0-4b0f-a1e5-bd4ab54d534f",
+                    "6a7bc999-8508-47ff-95e3-3a75a0bcc047",
+                    "6b173d73-1275-4838-914a-88f24cad0749",
+                    "70baaacf-0aa4-4f3c-a89e-fd9b1b307c10",
+                    "8a9f2c6e-84fa-48c7-b432-a6f289c73cf5",
+                    "8be22217-b5b8-46de-9d1b-6a4ba2540849",
+                    "8dd1e0b5-fd57-44c6-b0c9-dc572db9c968",
+                    "93c702e4-8fc7-4266-9fd3-c5193f45e917",
+                    "a5627ef6-6504-475e-8750-ec0cc777cdeb",
+                    "ae1dc0e0-8b75-4e74-b0bb-4441ec658267",
+                    "b4278423-3269-4878-b3bc-c399d8c6c7de",
+                    "d28461d4-4797-4fc7-98aa-cc248a20bbd8",
+                    "e6ea9b3f-ef95-4dca-bb0f-2c3ec5c9dbc7",
+                    "f1554edc-bf10-4772-957c-3c20214a575e"
+                ]
+            }
+        },
+        {
+            "labelId": "7ef38534-6211-4ad7-bf9b-1dd2081874a4",
+            "labelName": "Availabilities",
+            "ruleIds": {
+                "items": [
+                    "0d4e3936-2181-4fde-9e7b-143b9c7f8cbe",
+                    "1d0f71d6-712f-44de-84cd-4f004d9d03fa",
+                    "3ee39ceb-a264-43d7-9302-915f6ef1ab29",
+                    "4e6a88ac-df2d-4de3-9c79-97a0cf052195",
+                    "568295b7-c075-4d8d-9a2f-ff99b73e3708",
+                    "6b173d73-1275-4838-914a-88f24cad0749",
+                    "73cdfe53-c20c-4e0e-9bc9-0c8625b29e43",
+                    "8d050c9f-9c18-4038-994e-8eaa99a5aa69",
+                    "a86ce9b0-a9b1-40b8-99d1-ef025709c998",
+                    "ac52602a-2704-46e5-85e8-f19ba6a03fc7",
+                    "b28a784f-246e-4137-9e4d-a1894a96380e",
+                    "b4278423-3269-4878-b3bc-c399d8c6c7de",
+                    "b47b9943-dbca-4ded-9534-8f1a1563694f",
+                    "b8ddf80a-22d0-4748-a4df-1c64dcf172a9"
+                ]
+            }
+        },
+        {
+            "labelId": "b6a70740-1e1a-45e1-a98a-4b9faa71163d",
+            "labelName": "Rate Enablement",
+            "ruleIds": {
+                "items": [
+                    "7e3dfe93-105a-44f5-a0de-61681de9b114"
+                ]
+            }
+        },
+        {
+            "labelId": "a482b47e-1358-46a9-ad3d-9389afdd3263",
+            "labelName": "Person (User) Rate",
+            "ruleIds": {
+                "items": [
+                    "281fc133-e943-4794-a603-9f32b8141a4b",
+                    "37fd8455-0da0-4f16-8495-a9a1a7e78164",
+                    "7e35d28e-1db8-44f0-92e3-e076c1c9961a",
+                    "97f8f88f-77c8-42a3-b376-78fe53cbd834",
+                    "a2e2eeb3-26e3-4488-aafd-91395113ef4b",
+                    "c17e8fa7-1d79-4439-b9aa-95a683779c48",
+                    "d25e5693-fe91-40f6-86b4-79b609a182ab",
+                    "e6e11dc7-0fce-46bc-baeb-a8d8be0e2b11"
+                ]
+            }
+        },
+        {
+            "labelId": "a8a31d3b-f2db-4924-99b9-dd8a732cd0c9",
+            "labelName": "Allocation Status",
+            "ruleIds": {
+                "items": [
+                    "29a3bd56-ed96-4bc1-8506-9aff5dabc846",
+                    "34cb1fd1-5c18-46e1-9af0-539438edbb70",
+                    "564aaa4a-733a-4025-b254-44a7488bb967",
+                    "95bf07c8-30ad-4649-b7f7-dc64d7d7db31"
+                ]
+            }
+        }
+    ]
+}
