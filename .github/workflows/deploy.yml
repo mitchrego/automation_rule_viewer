@@ -19,7 +19,7 @@ jobs:
         working-directory: ./rule_viewer
 
       - name: Build web
-        run: flutter build web --release --base-href "/NewRuleViewer/"
+        run: flutter build web --release --base-href '/automation_rule_viewer/NewRuleViewer/'
         working-directory: ./rule_viewer
 
       - name: Deploy to GitHub Pages
