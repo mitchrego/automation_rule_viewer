@@ -1,1 +1,1 @@
-# NewRuleViewer
+# Automation Rule Viewer

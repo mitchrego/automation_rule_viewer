@@ -3,6 +3,8 @@ import 'package:file_picker/file_picker.dart' as fp;
 import 'package:flutter_highlight/flutter_highlight.dart';
 import 'package:flutter_highlight/themes/atom-one-dark.dart';
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 import 'models/rules_model.dart';
 
 const Color _editorBackground = Color(0xFF1E1E1E);
@@ -56,6 +58,67 @@ String formatRuleDate(String rawDate) {
   return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 }
 
+Map<String, Set<String>> parseRuleTags(Map<String, dynamic> json) {
+  final ruleTags = <String, Set<String>>{};
+  final items = json['items'];
+  if (items is! List) return ruleTags;
+
+  for (final item in items) {
+    if (item is! Map) continue;
+    final labelName = item['labelName'];
+    final ruleIds = item['ruleIds'];
+    final ids = ruleIds is Map ? ruleIds['items'] : null;
+    if (labelName is! String || ids is! List) continue;
+
+    for (final ruleId in ids) {
+      if (ruleId is String) {
+        ruleTags.putIfAbsent(ruleId, () => <String>{}).add(labelName);
+      }
+    }
+  }
+
+  return ruleTags;
+}
+
+String sanitizeExportFileName(String value) {
+  final sanitized = value
+      .replaceAll(RegExp(r'[<>:"/\\|?*\x00-\x1F]'), '_')
+      .trim()
+      .replaceAll(RegExp(r'[. ]+$'), '');
+  return sanitized.isEmpty ? 'automation-rule' : sanitized;
+}
+
+String buildJavaScriptExport(AutomationRule rule, Set<String> ruleTags) {
+  final output = StringBuffer();
+  final description = rule.description.trim().isEmpty
+      ? 'None'
+      : rule.description.trim().replaceAll('\n', ' ');
+  final name = rule.name.trim().isEmpty ? 'None' : rule.name.trim();
+  final tags = ruleTags.toList()..sort();
+
+  output.writeln('// Automation Rule');
+  output.writeln('// ID: ${rule.id}');
+  output.writeln('// Name: $name');
+  output.writeln('// Description: $description');
+  output.writeln('// Last modified: ${formatRuleDate(rule.lastChangeDate)}');
+  output.writeln('// Tags: ${tags.isEmpty ? 'None' : tags.join(', ')}');
+  output.writeln();
+
+  final scripts = rule.pipeline
+      .where((stage) => stage.script != null)
+      .map((stage) => stage.script!)
+      .toList();
+  for (var scriptIndex = 0; scriptIndex < scripts.length; scriptIndex++) {
+    if (scripts.length > 1) {
+      output.writeln('// Script ${scriptIndex + 1}');
+    }
+    output.writeln(scripts[scriptIndex]);
+    output.writeln();
+  }
+
+  return output.toString();
+}
+
 void main() {
   runApp(const MyApp());
 }
@@ -75,18 +138,22 @@ class MyApp extends StatelessWidget {
         cardColor: _panelBackground,
         dividerColor: _panelBorder,
         primaryColor: Colors.deepPurple,
-        floatingActionButtonTheme:
-            const FloatingActionButtonThemeData(backgroundColor: Colors.deepPurple),
-        textTheme: base.textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white),
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: Colors.deepPurple,
+        ),
+        textTheme: base.textTheme.apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white,
+        ),
       ),
-      home: const MyHomePage(title: 'Automation Rules Viewer'),
+      home: const RuleViewerHomePage(title: 'Automation Rules Viewer'),
       debugShowCheckedModeBanner: false,
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class RuleViewerHomePage extends StatefulWidget {
+  const RuleViewerHomePage({super.key, required this.title});
 
   // This widget is the home page of your application. It is stateful, meaning
   // that it has a State object (defined below) that contains fields that affect
@@ -100,10 +167,10 @@ class MyHomePage extends StatefulWidget {
   final String title;
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<RuleViewerHomePage> createState() => _RuleViewerHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
+class _RuleViewerHomePageState extends State<RuleViewerHomePage> {
   /// The loaded automation rules model, null when unloaded
   AutomationRuleList? _rulesModel;
 
@@ -117,6 +184,9 @@ class _MyHomePageState extends State<MyHomePage> {
   String _searchQuery = '';
   bool _searchPanelOpen = false;
   bool _sortByLastModified = false;
+  Map<String, Set<String>> _ruleTags = {};
+  Set<String> _selectedTags = {};
+  String? _loadedTagFileName;
 
   // Get a filtered list of rule indices based on the search query
   List<int> _calculateVisibleRuleIndices(String query) {
@@ -126,22 +196,36 @@ class _MyHomePageState extends State<MyHomePage> {
     final normalized = query.trim().toLowerCase();
     final baseIndices = normalized.isEmpty
         ? List<int>.generate(model.items.length, (index) => index)
-        : model.items.asMap().entries
-            .where((entry) => entry.value.pipeline.any((stage) {
+        : model.items
+              .asMap()
+              .entries
+              .where(
+                (entry) => entry.value.pipeline.any((stage) {
                   final script = stage.script;
-                  return script != null && script.toLowerCase().contains(normalized);
-                }))
-            .map((entry) => entry.key)
-            .toList();
+                  return script != null &&
+                      script.toLowerCase().contains(normalized);
+                }),
+              )
+              .map((entry) => entry.key)
+              .toList();
+
+    final tagFilteredIndices = _selectedTags.isEmpty
+        ? baseIndices
+        : baseIndices.where((index) {
+            final ruleTags =
+                _ruleTags[model.items[index].id] ?? const <String>{};
+            return _selectedTags.any(ruleTags.contains);
+          }).toList();
 
     return sortRuleIndices(
       model,
-      baseIndices,
+      tagFilteredIndices,
       sortByLastModified: _sortByLastModified,
     );
   }
 
-  List<int> get _visibleRuleIndices => _calculateVisibleRuleIndices(_searchQuery);
+  List<int> get _visibleRuleIndices =>
+      _calculateVisibleRuleIndices(_searchQuery);
 
   void _updateSearchQuery(String query) {
     final normalized = query.trim();
@@ -189,7 +273,78 @@ class _MyHomePageState extends State<MyHomePage> {
       _rulesModel = null;
       _selectedRuleIndex = null;
       _loadedFileName = null;
+      _ruleTags = {};
+      _selectedTags = {};
+      _loadedTagFileName = null;
     });
+  }
+
+  List<String> get _availableTags {
+    return _ruleTags.values.expand((tags) => tags).toSet().toList()..sort();
+  }
+
+  void _updateSelectedTags(Set<String> tags) {
+    setState(() {
+      _selectedTags = tags;
+      final visible = _calculateVisibleRuleIndices(_searchQuery);
+      if (_selectedRuleIndex == null || !visible.contains(_selectedRuleIndex)) {
+        _selectedRuleIndex = visible.isNotEmpty ? visible.first : null;
+      }
+    });
+  }
+
+  Future<void> _showTagSelection() async {
+    final selected = await showDialog<Set<String>>(
+      context: context,
+      builder: (context) {
+        final draft = Set<String>.from(_selectedTags);
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: const Text('Filter by tags'),
+              content: SizedBox(
+                width: 420,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: _availableTags.map((tag) {
+                      return CheckboxListTile(
+                        value: draft.contains(tag),
+                        title: Text(tag),
+                        controlAffinity: ListTileControlAffinity.leading,
+                        onChanged: (checked) {
+                          setDialogState(() {
+                            if (checked == true) {
+                              draft.add(tag);
+                            } else {
+                              draft.remove(tag);
+                            }
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(context, draft),
+                  child: const Text('Apply'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    if (selected != null) {
+      _updateSelectedTags(selected);
+    }
   }
 
   @override
@@ -224,10 +379,7 @@ class _MyHomePageState extends State<MyHomePage> {
         children: [
           Icon(Icons.upload_file, size: 64, color: Colors.grey),
           const SizedBox(height: 16),
-          const Text(
-            'No model loaded',
-            style: TextStyle(fontSize: 18),
-          ),
+          const Text('No model loaded', style: TextStyle(fontSize: 18)),
           const SizedBox(height: 8),
           const Text(
             'Load a JSON file to get started',
@@ -253,30 +405,18 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Column(
                   children: [
                     // Top left: Raw JSON
-                    Expanded(
-                      child: _buildJsonDisplay(),
-                    ),
+                    Expanded(child: _buildJsonDisplay()),
                     // Divider
-                    Container(
-                      height: 1,
-                      color: Colors.grey[300],
-                    ),
+                    Container(height: 1, color: Colors.grey[300]),
                     // Bottom left: Parameters
-                    Expanded(
-                      child: _buildParametersDisplay(),
-                    ),
+                    Expanded(child: _buildParametersDisplay()),
                   ],
                 ),
               ),
               // Divider
-              Container(
-                width: 1,
-                color: Colors.grey[300],
-              ),
+              Container(width: 1, color: Colors.grey[300]),
               // Right side: Script
-              Expanded(
-                child: _buildScriptDisplay(),
-              ),
+              Expanded(child: _buildScriptDisplay()),
             ],
           ),
         ),
@@ -315,7 +455,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 const Expanded(
                   child: Text(
                     'Search scripts',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 Icon(
@@ -340,7 +483,9 @@ class _MyHomePageState extends State<MyHomePage> {
                         filled: true,
                         fillColor: Theme.of(context).cardColor,
                         border: OutlineInputBorder(
-                          borderSide: BorderSide(color: Theme.of(context).dividerColor),
+                          borderSide: BorderSide(
+                            color: Theme.of(context).dividerColor,
+                          ),
                         ),
                         suffixIcon: IconButton(
                           icon: const Icon(Icons.search, color: Colors.white),
@@ -376,6 +521,49 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              OutlinedButton.icon(
+                onPressed: _loadTagFile,
+                icon: const Icon(Icons.label_outline),
+                label: Text(
+                  _loadedTagFileName == null ? 'Load tags' : 'Reload tags',
+                ),
+              ),
+              if (_availableTags.isNotEmpty)
+                OutlinedButton.icon(
+                  onPressed: _showTagSelection,
+                  icon: const Icon(Icons.filter_list),
+                  label: Text(
+                    _selectedTags.isEmpty
+                        ? 'Filter by tag'
+                        : 'Tags: ${_selectedTags.length}',
+                  ),
+                ),
+              if (_selectedTags.isNotEmpty)
+                TextButton(
+                  onPressed: () => _updateSelectedTags({}),
+                  child: const Text('Clear tag filter'),
+                ),
+              OutlinedButton.icon(
+                onPressed: _exportScripts,
+                icon: const Icon(Icons.download),
+                label: const Text('Export scripts'),
+              ),
+            ],
+          ),
+          if (_loadedTagFileName != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'Tags loaded from $_loadedTagFileName',
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+            ),
           const SizedBox(height: 12),
           if (!hasMatches)
             Padding(
@@ -395,23 +583,68 @@ class _MyHomePageState extends State<MyHomePage> {
                 Expanded(
                   child: DropdownButton<int>(
                     isExpanded: true,
+                    itemHeight: null,
                     value: _selectedRuleIndex,
                     items: visibleIndices.map((index) {
                       final rule = getRulesModel()!.items[index];
-                      final displayName =
-                          rule.description.isNotEmpty ? rule.description : 'Rule $index';
+                      final displayName = rule.description.isNotEmpty
+                          ? rule.description
+                          : 'Rule $index';
                       final lastModified = formatRuleDate(rule.lastChangeDate);
+                      final ruleTags =
+                          (_ruleTags[rule.id] ?? const <String>{}).toList()
+                            ..sort();
                       return DropdownMenuItem<int>(
                         value: index,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(displayName),
-                            Text(
-                              'Modified: $lastModified',
-                              style: const TextStyle(fontSize: 12, color: Colors.white70),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(displayName),
+                                  Text(
+                                    'Modified: $lastModified',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
+                            if (ruleTags.isNotEmpty)
+                              Flexible(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: Wrap(
+                                    alignment: WrapAlignment.end,
+                                    spacing: 2,
+                                    runSpacing: 1,
+                                    children: ruleTags.map((tag) {
+                                      return Chip(
+                                        label: Text(tag),
+                                        labelStyle: const TextStyle(
+                                          fontSize: 10,
+                                          color: Colors.white,
+                                        ),
+                                        backgroundColor: Colors.deepPurple,
+                                        materialTapTargetSize:
+                                            MaterialTapTargetSize.shrinkWrap,
+                                        visualDensity: const VisualDensity(
+                                          horizontal: -4,
+                                          vertical: -4,
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 2,
+                                        ),
+                                      );
+                                    }).toList(),
+                                  ),
+                                ),
+                              ),
                           ],
                         ),
                       );
@@ -457,7 +690,10 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             child: const Text(
               'Rule JSON',
-              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
           ),
           Expanded(
@@ -506,7 +742,10 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             child: Text(
               'Parameters (${params.length})',
-              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
           ),
           Expanded(
@@ -570,7 +809,10 @@ class _MyHomePageState extends State<MyHomePage> {
     }
 
     final query = _searchQuery.toLowerCase();
-    final matches = RegExp(RegExp.escape(query), caseSensitive: false).allMatches(script);
+    final matches = RegExp(
+      RegExp.escape(query),
+      caseSensitive: false,
+    ).allMatches(script);
     if (matches.isEmpty) {
       return SelectableText(
         script,
@@ -588,15 +830,17 @@ class _MyHomePageState extends State<MyHomePage> {
       if (match.start > lastEnd) {
         spans.add(TextSpan(text: script.substring(lastEnd, match.start)));
       }
-      spans.add(TextSpan(
-        text: script.substring(match.start, match.end),
-        style: const TextStyle(
-          backgroundColor: Colors.yellow,
-          color: Colors.black,
-          fontFamily: 'Courier New',
-          fontSize: 11,
+      spans.add(
+        TextSpan(
+          text: script.substring(match.start, match.end),
+          style: const TextStyle(
+            backgroundColor: Colors.yellow,
+            color: Colors.black,
+            fontFamily: 'Courier New',
+            fontSize: 11,
+          ),
         ),
-      ));
+      );
       lastEnd = match.end;
     }
     if (lastEnd < script.length) {
@@ -641,7 +885,10 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             child: Text(
               'Scripts (${script.length})',
-              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
           ),
           Expanded(
@@ -738,9 +985,124 @@ class _MyHomePageState extends State<MyHomePage> {
     } catch (e) {
       debugPrint('Error loading file: $e');
       if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error loading file: $e')));
+      }
+    }
+  }
+
+  void _loadTagFile() async {
+    try {
+      final result = await fp.FilePicker.pickFiles(
+        type: fp.FileType.custom,
+        allowedExtensions: ['json'],
+        dialogTitle: 'Select JSON Tags File',
+        withData: true,
+      );
+
+      if (result != null) {
+        final file = result.files.single;
+        if (file.bytes == null) {
+          throw Exception('Unable to read selected file bytes.');
+        }
+
+        final json =
+            jsonDecode(utf8.decode(file.bytes!)) as Map<String, dynamic>;
+        final ruleTags = parseRuleTags(json);
+        final availableTags = ruleTags.values.expand((tags) => tags).toSet();
+        final selectedTags = _selectedTags.intersection(availableTags);
+        setState(() {
+          _ruleTags = ruleTags;
+          _selectedTags = selectedTags;
+          _loadedTagFileName = file.name;
+        });
+
+        final visible = _calculateVisibleRuleIndices(_searchQuery);
+        if (_selectedRuleIndex == null ||
+            !visible.contains(_selectedRuleIndex)) {
+          setState(() {
+            _selectedRuleIndex = visible.isNotEmpty ? visible.first : null;
+          });
+        }
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Loaded ${availableTags.length} tags')),
+          );
+        }
+      }
+    } catch (e) {
+      debugPrint('Error loading tags file: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error loading tags file: $e')));
+      }
+    }
+  }
+
+  Future<void> _exportScripts() async {
+    final model = getRulesModel();
+    if (model == null || model.items.isEmpty) return;
+
+    final ruleIndices = _loadedTagFileName == null
+        ? sortRuleIndices(
+            model,
+            List<int>.generate(model.items.length, (index) => index),
+            sortByLastModified: _sortByLastModified,
+          )
+        : _visibleRuleIndices;
+    if (ruleIndices.isEmpty) {
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading file: $e')),
+          const SnackBar(content: Text('No matching ARs to export')),
         );
+      }
+      return;
+    }
+
+    try {
+      final directoryPath = await fp.FilePicker.getDirectoryPath(
+        dialogTitle: 'Select Export Folder',
+      );
+      if (directoryPath == null) return;
+
+      final usedNames = <String, int>{};
+      for (final index in ruleIndices) {
+        final rule = model.items[index];
+        final name = rule.name.trim().isEmpty
+            ? (rule.description.trim().isEmpty ? rule.id : rule.description)
+            : rule.name;
+        final baseName = sanitizeExportFileName(name);
+        final occurrence = (usedNames[baseName] ?? 0) + 1;
+        usedNames[baseName] = occurrence;
+        final fileName = occurrence == 1
+            ? '$baseName.js'
+            : '$baseName ($occurrence).js';
+        final file = File('$directoryPath${Platform.pathSeparator}$fileName');
+        final contents = buildJavaScriptExport(
+          rule,
+          _ruleTags[rule.id] ?? const <String>{},
+        );
+        await file.writeAsBytes(Uint8List.fromList(utf8.encode(contents)));
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Exported ${ruleIndices.length} ARs to $directoryPath',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      debugPrint('Error exporting scripts: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error exporting scripts: $e')));
       }
     }
   }
