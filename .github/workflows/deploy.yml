@@ -19,8 +19,10 @@ jobs:
         working-directory: ./rule_viewer
 
       - name: Build web
-        run: flutter build web --release --base-href '/automation_rule_viewer/NewRuleViewer/'
+        run: flutter build web --release --base-href="$BASE_HREF"
         working-directory: ./rule_viewer
+        env:
+          BASE_HREF: /automation_rule_viewer/NewRuleViewer/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
